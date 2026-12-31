@@ -1,0 +1,30 @@
+flowchart LR
+    subgraph Hosts["Aplicativos clientes que já suportam MCP"]
+        Win["Cliente MCP no Windows"]
+        Remote["Cliente remoto compatível"]
+    end
+
+    subgraph Server["MCP Bridge — ferramentas somente de leitura"]
+        Stdio["Transporte local: stdio"]
+        Http["Transporte remoto: Streamable HTTP + bearer token"]
+        Tools["bridge_status · github_search_repositories · tiktok_get_profile · tiktok_list_videos · redact_sensitive_text"]
+        Stdio --> Tools
+        Http --> Tools
+    end
+
+    Github["GitHub Public Search API"]
+    TikTok["TikTok Display API<br/>user.info.basic · video.list"]
+    Local["Redação heurística local"]
+
+    Win -->|"processo local"| Stdio
+    Remote -->|"HTTPS necessário para uso remoto"| Http
+    Tools -->|"consulta pública"| Github
+    Tools -->|"token autorizado pelo usuário"| TikTok
+    Tools -->|"texto fornecido pelo cliente"| Local
+
+    classDef host fill:#eaf2ff,stroke:#3564a8,color:#16233a;
+    classDef server fill:#f1edff,stroke:#6243a5,color:#20143d;
+    classDef service fill:#eafaf5,stroke:#14866d,color:#113b32;
+    class Win,Remote host;
+    class Stdio,Http,Tools server;
+    class Github,TikTok,Local service;

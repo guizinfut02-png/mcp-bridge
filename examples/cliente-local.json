@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "mcp-bridge": {
+      "command": "C:\\caminho\\mcp-bridge\\.venv\\Scripts\\python.exe",
+      "args": [
+        "-m",
+        "mcp_bridge",
+        "--transport",
+        "stdio"
+      ]
+    }
+  }
+}
